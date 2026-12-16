@@ -10,6 +10,7 @@
 import QtQuick
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.milou as Milou
@@ -51,9 +52,9 @@ PlasmaComponents3.ItemDelegate {
         }
         var subtext = subtextLabel.text;
         if (subtext.length > 0) {
-            return i18nd("milou", "%1, in category %2", subtext, section);
+            return KI18n.i18nd("milou", "%1, in category %2", subtext, section);
         } else {
-            return i18nd("milou", "in category %1", section);
+            return KI18n.i18nd("milou", "in category %1", section);
         }
     }
 
@@ -85,7 +86,7 @@ PlasmaComponents3.ItemDelegate {
 
     onClicked: {
         resultDelegate.ListView.view.currentIndex = index
-        resultDelegate.ListView.view.runCurrentIndex()
+        (resultDelegate.ListView.view as Milou.ResultsView).runCurrentIndex()
     }
 
     HoverHandler {
@@ -273,7 +274,7 @@ PlasmaComponents3.ItemDelegate {
                         text: {
                             var text = modelData.text || ""
                             if (index === 0) { // Shift+Return will invoke first action
-                                text = i18ndc("milou", "placeholder is action e.g. run in terminal, in parenthesis is shortcut", "%1 (Shift+Return)", text)
+                                text = KI18n.i18ndc("milou", "placeholder is action e.g. run in terminal, in parenthesis is shortcut", "%1 (Shift+Return)", text)
                             }
                             return text
                         }

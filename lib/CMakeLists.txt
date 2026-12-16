@@ -1,6 +1,6 @@
 add_definitions(-DTRANSLATION_DOMAIN=\"milou\")
 
-ecm_add_qml_module(milou URI "org.kde.milou" GENERATE_PLUGIN_SOURCE)
+ecm_add_qml_module(milou URI "org.kde.milou" GENERATE_PLUGIN_SOURCE DEPENDENCIES QtQuick)
 
 target_sources(milou PRIVATE
     resultsmodel.cpp

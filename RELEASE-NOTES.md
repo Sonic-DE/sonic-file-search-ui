@@ -5,6 +5,7 @@ Sonic File Search UI lets you control SonicDE's file search, choosing which fold
 ## Unreleased
 
 - KRunner keeps the top result selected when its results open under a resting mouse pointer, so pressing Enter runs what you expect. Moving the mouse still selects the result under it.
+- Behind the scenes: the results list's QML passes the QML linter without warnings.
 
 ## 6.8.2 (2026-11-10)
 

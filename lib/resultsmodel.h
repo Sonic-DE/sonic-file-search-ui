@@ -7,12 +7,27 @@
 #pragma once
 
 #include <KConfigWatcher>
+#include <KPluginMetaData>
 #include <KRunner/ResultsModel>
+#include <KRunner/RunnerManager>
 
 #include <qqmlregistration.h>
 
 namespace Milou
 {
+// Lets QML tooling see the types of the model's runnerManager and singleRunnerMetaData.
+struct RunnerManagerForeign {
+    Q_GADGET
+    QML_FOREIGN(KRunner::RunnerManager)
+    QML_ANONYMOUS
+};
+
+struct PluginMetaDataForeign {
+    Q_GADGET
+    QML_FOREIGN(KPluginMetaData)
+    QML_ANONYMOUS
+};
+
 class ResultsModel : public KRunner::ResultsModel
 {
     Q_OBJECT

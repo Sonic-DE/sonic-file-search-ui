@@ -128,10 +128,6 @@ PlasmoidItem {
         mainWidget.fullRepresentationItem.listView.currentIndex = 0;
     }
 
-    function loadSettings() {
-        mainWidget.fullRepresentationItem.listView.loadSettings();
-    }
-
     onExpandedChanged: expanded => {
         if (expanded) {
             // callLater as the window is not visible yet. We can't use the usual trick
