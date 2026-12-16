@@ -88,9 +88,15 @@ PlasmaComponents3.ItemDelegate {
         resultDelegate.ListView.view.runCurrentIndex()
     }
 
-    onHoveredChanged: {
-        if (hovered) {
-            resultDelegate.ListView.view.currentIndex = index
+    HoverHandler {
+        // On X11 a result that appears under a resting pointer counts as hovered; only a pointer
+        // that moves after that selects it.
+        property point enteredAt
+        onHoveredChanged: enteredAt = point.scenePosition
+        onPointChanged: {
+            if (hovered && (point.scenePosition.x !== enteredAt.x || point.scenePosition.y !== enteredAt.y)) {
+                resultDelegate.ListView.view.currentIndex = resultDelegate.index
+            }
         }
     }
 
