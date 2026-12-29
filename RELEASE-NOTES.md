@@ -2,7 +2,7 @@
 
 Sonic File Search UI lets you control SonicDE's file search, choosing which folders are indexed so you can find files quickly.
 
-## Unreleased
+## 6.8.4 (2026-12-29)
 
 - KRunner keeps the top result selected when its results open under a resting mouse pointer, so pressing Enter runs what you expect. Moving the mouse still selects the result under it.
 - Behind the scenes: the results list's QML passes the QML linter without warnings.
